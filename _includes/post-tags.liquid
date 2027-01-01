@@ -1,0 +1,23 @@
+{% assign year = include.post.date | date: '%Y' %}
+<p class="post-tags">
+  <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
+    {%- include icon.liquid name='calendar' %}
+    {{ year -}}
+  </a>
+  &nbsp; &middot; &nbsp;
+  {% for tag in include.post.tags %}
+    <a href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">
+      {%- include icon.liquid name='hashtag' %}
+      {{ tag -}}
+    </a>
+    {% unless forloop.last %}&nbsp;{% endunless %}
+  {% endfor %}
+  &nbsp; &middot; &nbsp;
+  {% for category in include.post.categories %}
+    <a href="{{ category | slugify | prepend: '/blog/category/' | append: '/' | relative_url }}">
+      {%- include icon.liquid name='tag' %}
+      {{ category -}}
+    </a>
+    {% unless forloop.last %}&nbsp;{% endunless %}
+  {% endfor %}
+</p>
