@@ -21,16 +21,6 @@
   >
 {% endif %}
 
-<!-- Fonts & Icons -->
-<link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
-<link defer rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
-<link
-  defer
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
-
 <!-- Code Syntax Highlighting -->
 <link
   defer
@@ -69,6 +59,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url | bust_file_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+{% feed_meta %}
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode -->
@@ -82,6 +73,11 @@
   >
   <script>
     initTheme();
+  </script>
+{% else %}
+  <!-- theme.js is not loaded without dark mode; scripts that ask for the theme always get "light" -->
+  <script>
+    let determineComputedTheme = () => 'light';
   </script>
 {% endif %}
 

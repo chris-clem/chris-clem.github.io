@@ -35,7 +35,7 @@ the redundant CSSminify2 pass is disabled to avoid slow builds.
 - `_pages/about.md`: introduction and personal motivation.
 - `_data/profile.yml`: experience and education, shared by the homepage and CV.
 - `_data/socials.yml`: contact details and profile links.
-- `assets/img/christoph-clement.png`: portrait.
+- `assets/img/christoph-clement.png`: portrait; the build generates the WebP sizes the homepage serves.
 - `assets/css/profile.css`: profile layout and shared navigation styles.
 - `_posts/`: technical notes.
 

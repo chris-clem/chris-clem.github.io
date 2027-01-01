@@ -5,16 +5,13 @@ on:
     # Run daily at 6:00 AM UTC
     - cron: "0 6 * * *"
   workflow_dispatch: # Allow manual trigger
-  push:
-    branches:
-      - main
-      - "claude/auto-import-til-blogposts-*"
 
 jobs:
   sync-til:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # needed to start the deploy workflow after a sync
 
     steps:
       - name: Checkout repository
@@ -36,6 +33,15 @@ jobs:
         run: |
           python .github/scripts/sync_til_posts.py
 
+      # Without this, every sync would undo the formatting and fail the Prettier check.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+
+      - name: Format synced posts
+        run: |
+          npm ci
+          npx prettier --write _posts/
+
       - name: Check for changes
         id: git-check
         run: |
@@ -53,8 +59,10 @@ jobs:
 
           Synced at $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
           git push
+          # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Summary
         if: always()
