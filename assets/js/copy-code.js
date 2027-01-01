@@ -4,8 +4,12 @@ for (const pre of document.querySelectorAll("pre")) {
   button.className = "copy";
   button.textContent = "Copy";
   button.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(pre.textContent.trim());
-    button.textContent = "Copied";
+    try {
+      await navigator.clipboard.writeText(pre.textContent.trim());
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
     setTimeout(() => (button.textContent = "Copy"), 3000);
   });
 

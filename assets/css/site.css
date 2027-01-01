@@ -124,6 +124,14 @@ pre span {
 .copy:focus-visible {
   opacity: 1;
 }
+@media (hover: none) {
+  .copy {
+    opacity: 1;
+  }
+  .code-block pre {
+    padding-top: 34px; /* room for the button, which is always visible here */
+  }
+}
 
 /* Header */
 .site-header {
